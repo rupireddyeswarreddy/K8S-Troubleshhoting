@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: invalid-deploy
+
+spec:
+
+  replicas: 3
+  selector:
+    matchLabels:
+      app: invalid-deploy
+  template:
+    metadata:
+      labels:
+        app: invalid-deploy
+    spec:
+      containers:
+        - name: nginx
+          #image changed from nginx to niny
+          image: nginy:latest
+          ports:
+          - containerPort: 80
+
+
+<<comment
+eswar@eswar-IdeaPad-3-15ITL6:~/Desktop/K8S-troubleshooting/01_ImagePullBackOff$ kubectl get pods -w
+NAME                                READY   STATUS              RESTARTS   AGE
+nginx-deployment-687f459784-6wttq   0/1     ContainerCreating   0          2s
+nginx-deployment-687f459784-frfx6   0/1     ContainerCreating   0          2s
+nginx-deployment-687f459784-tnt7r   0/1     ContainerCreating   0          2s
+nginx-deployment-687f459784-frfx6   0/1     ErrImagePull        0          4s
+nginx-deployment-687f459784-tnt7r   0/1     ErrImagePull        0          7s
+nginx-deployment-687f459784-6wttq   0/1     ErrImagePull        0          10s
+nginx-deployment-687f459784-tnt7r   0/1     ImagePullBackOff    0          20s
+nginx-deployment-687f459784-frfx6   0/1     ImagePullBackOff    0          20s
+nginx-deployment-687f459784-6wttq   0/1     ImagePullBackOff    0          25s
+nginx-deployment-687f459784-tnt7r   0/1     ErrImagePull        0          35s
+nginx-deployment-687f459784-frfx6   0/1     ErrImagePull        0          40s
+nginx-deployment-687f459784-6wttq   0/1     ErrImagePull        0          43s
+nginx-deployment-687f459784-tnt7r   0/1     ImagePullBackOff    0          46s
+nginx-deployment-687f459784-frfx6   0/1     ImagePullBackOff    0          52s
+nginx-deployment-687f459784-6wttq   0/1     ImagePullBackOff    0          58s
+comment

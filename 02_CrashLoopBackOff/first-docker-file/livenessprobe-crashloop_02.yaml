@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-example
+  labels:
+    app: crashlooplearning
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crashlooplearning
+  template:
+    metadata:
+      labels:
+        app: crashlooplearning
+    spec:
+      containers:
+      - name: crashlooplearning
+        image: abhishekf5/crashlooptest:v2
+        ports:
+        - containerPort: 8000
+        livenessProbe:
+          exec:
+            command:
+             - cat
+             - /tmp/healthy
+          initialDelaySeconds: 0
+          periodSeconds: 1
+
+
+<<comment
+eswar@eswar-IdeaPad-3-15ITL6:~/Desktop/K8S-troubleshooting/02_CrashLoopBackOff/first-docker-file$ kubectl get pods -w
+NAME                                READY   STATUS              RESTARTS   AGE
+crashloop-example-7ff95b6b5-gx5tz   0/1     ContainerCreating   0          1s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             0          5s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             1 (1s ago)   39s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             2 (1s ago)   72s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             3 (0s ago)   104s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             4 (0s ago)   2m17s
+crashloop-example-7ff95b6b5-gx5tz   0/1     CrashLoopBackOff    4 (1s ago)   2m51s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             5 (42s ago)   3m32s
+crashloop-example-7ff95b6b5-gx5tz   0/1     CrashLoopBackOff    5 (0s ago)    4m5s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             6 (94s ago)   5m39s
+crashloop-example-7ff95b6b5-gx5tz   0/1     CrashLoopBackOff    6 (0s ago)    6m12s
+crashloop-example-7ff95b6b5-gx5tz   1/1     Running             7 (2m48s ago)   9m
+crashloop-example-7ff95b6b5-gx5tz   0/1     CrashLoopBackOff    7 (0s ago)      9m32s
+comment

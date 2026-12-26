@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: valid-deploy
+
+spec:
+
+  replicas: 3
+  selector:
+    matchLabels:
+      app: valid-deploy
+  template:
+    metadata:
+      labels:
+        app: valid-deploy
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+          - containerPort: 80
+
+
+<<comment
+eswar@eswar-IdeaPad-3-15ITL6:~/Desktop/K8S-troubleshooting/01_ImagePullBackOff$ kubectl get deploy
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+nginx-deployment   3/3     3            3           74s
+eswar@eswar-IdeaPad-3-15ITL6:~/Desktop/K8S-troubleshooting/01_ImagePullBackOff$ kubectl get pods
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-6c5bc9f9d8-m97tq   1/1     Running   0          80s
+nginx-deployment-6c5bc9f9d8-t8z4k   1/1     Running   0          80s
+nginx-deployment-6c5bc9f9d8-vwnh8   1/1     Running   0          80s
+comment

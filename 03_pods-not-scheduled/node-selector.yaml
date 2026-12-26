@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      nodeSelector:
+        foo: bar
+      containers:
+      - name: nginx
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 80
+
+
+<<OUTPUT
+NAME                               READY   STATUS    RESTARTS   AGE
+nginx-deployment-95f4fbcf5-4mx4g   0/1     Pending   0          2s
+nginx-deployment-95f4fbcf5-4s4t7   0/1     Pending   0          2s
+nginx-deployment-95f4fbcf5-rd54t   0/1     Pending   0          2s
+nginx-deployment-95f4fbcf5-rd54t   0/1     Pending   0          4m15s
+nginx-deployment-95f4fbcf5-4mx4g   0/1     Pending   0          4m15s
+nginx-deployment-95f4fbcf5-4s4t7   0/1     Pending   0          4m15s
+nginx-deployment-95f4fbcf5-rd54t   0/1     ContainerCreating   0          4m15s
+nginx-deployment-95f4fbcf5-4mx4g   0/1     ContainerCreating   0          4m15s
+nginx-deployment-95f4fbcf5-4s4t7   0/1     ContainerCreating   0          4m15s
+nginx-deployment-95f4fbcf5-rd54t   0/1     ContainerCreating   0          4m16s
+nginx-deployment-95f4fbcf5-4mx4g   0/1     ContainerCreating   0          4m16s
+nginx-deployment-95f4fbcf5-4s4t7   0/1     ContainerCreating   0          4m16s
+nginx-deployment-95f4fbcf5-rd54t   1/1     Running             0          4m26s
+nginx-deployment-95f4fbcf5-4mx4g   1/1     Running             0          4m28s
+nginx-deployment-95f4fbcf5-4s4t7   1/1     Running             0          4m31s
+OUTPUT

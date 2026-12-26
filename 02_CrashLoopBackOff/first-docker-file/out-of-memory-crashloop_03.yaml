@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-example
+  labels:
+    app: crashlooplearning
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crashlooplearning
+  template:
+    metadata:
+      labels:
+        app: crashlooplearning
+    spec:
+      containers:
+      - name: crashlooplearning
+        image: abhishekf5/crashlooptest:v2
+        ports:
+        - containerPort: 8000
+      resources:
+        limits:
+          cpu: "25m"
+          memory: "25Mi"
+
+
+<<OUTPUT
+Observe only the pod which is recently created--> crashloop-example-79dbf7b7f5-mvcsj
+
+eswar@eswar-IdeaPad-3-15ITL6:~/Desktop/K8S-troubleshooting/02_CrashLoopBackOff/first-docker-file$ kubectl get pods -w
+NAME                                 READY   STATUS              RESTARTS        AGE
+crashloop-example-79dbf7b7f5-mvcsj   0/1     ContainerCreating   0               2s
+crashloop-example-7ff95b6b5-gx5tz    0/1     CrashLoopBackOff    37 (2m1s ago)   14h
+crashloop-example-79dbf7b7f5-mvcsj   1/1     Running             0               3s
+crashloop-example-7ff95b6b5-gx5tz    0/1     Terminating         37 (2m2s ago)   14h
+crashloop-example-7ff95b6b5-gx5tz    0/1     Terminating         37              14h
+crashloop-example-7ff95b6b5-gx5tz    0/1     Error               37              14h
+crashloop-example-7ff95b6b5-gx5tz    0/1     Error               37              14h
+crashloop-example-7ff95b6b5-gx5tz    0/1     Error               37              14h
+crashloop-example-79dbf7b7f5-mvcsj   1/1     Terminating         0               46s
+crashloop-example-79dbf7b7f5-mvcsj   1/1     Terminating         0               46s
+crashloop-example-79dbf7b7f5-mvcsj   0/1     OOMKilled           0               48s
+crashloop-example-79dbf7b7f5-mvcsj   0/1     OOMKilled           0               49s
+crashloop-example-79dbf7b7f5-mvcsj   0/1     OOMKilled           0               49s
+
+OUTPUT
